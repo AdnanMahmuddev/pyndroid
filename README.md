@@ -32,65 +32,87 @@ No Termux required — true system-level Python for automation, development, and
 ### Run Python
 ```sh
 su -c python3
-Install pip
-sh
-Copy code
+```
+
+### Install pip
+```sh
 su -c python3 -m ensurepip
-Use pip
-sh
-Copy code
+```
+
+### Use pip
+```sh
 su -c python3 -m pip
-Update executable PATH wrappers
-sh
-Copy code
+```
+
+### Update executable PATH wrappers
+```sh
 su -c pyndroid-update-bin
+```
+
 This will:
 
-Detect executables installed by pip/pipx
+- Detect executables installed by pip/pipx  
+- Create wrappers inside system bin path  
+- Remove outdated wrappers  
 
-Create wrappers inside system bin path
+> **Reboot after running**
 
-Remove outdated wrappers
-Reboot after running.
+---
 
-🛠️ Build from Source
-Setup environment
-sh
-Copy code
+## 🛠️ Build from Source
+
+### Setup environment
+```sh
 python -m venv .venv
 . .venv/bin/activate
 pip install -r scripts/requirements.txt
-Build module
-sh
-Copy code
+```
+
+### Build module
+```sh
 python scripts/build.py
-Artifacts will be in dist/.
+```
+
+Artifacts will be in `dist/`
 
 Build system handles:
 
-Downloading CPython
+- Downloading CPython  
+- Android cross-compiling  
+- Packaging Magisk module  
 
-Android cross-compiling
+Build config: `build.toml`
 
-Packaging Magisk module
+---
 
-Build config: build.toml
+## ❓ Why not Termux?
 
-❓ Why not Termux?
 pynDroid serves a different purpose:
 
-pynDroid	Termux
-System-level Python	Full Linux environment
-Magisk-based	User-space app
-Minimal footprint	Full toolbox
-For modules & automation	For development shells
+| pynDroid | Termux |
+|---|---|
+| System-level Python | Full Linux environment |
+| Magisk-based | User-space app |
+| Minimal footprint | Full toolbox |
+| For modules & automation | For development shells |
 
-If you need a full Linux shell → Use Termux
-If you need lightweight system Python → Use pynDroid ✅
+If you need a full Linux shell → **Use Termux**  
+If you need lightweight system Python → **Use pynDroid ✅**
 
-📄 License
-MIT — see LICENSE.
+---
 
-⭐ Support
-Star the repo if you like the project 🌟
+## 📄 License
+
+MIT — see `LICENSE`.
+
+---
+
+
+## This project builds upon the work of:
+
+- [Adnan](https://github.com/adnanmahmuddev)
+
+  ## ⭐ Support
+
+Star the repo if you like the project 🌟  
 PRs & suggestions welcome!
