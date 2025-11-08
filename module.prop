@@ -1,0 +1,7 @@
+id=py2droid
+name=Py2Droid
+version=v0.2.0
+versionCode=20251012
+author=Mrakorez
+description=CPython 3.14.0 for Android
+updateJson=https://raw.githubusercontent.com/Mrakorez/py2droid/refs/heads/master/module/update.json
